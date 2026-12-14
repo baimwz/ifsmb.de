@@ -1,0 +1,12 @@
+---
+title: Bezirksamt
+kind: frage
+status: offen
+since: 2026-12-14
+team: [falko-richter]
+projects: [modellbau-ag]
+personal: true
+uuid: 1d5b1655-c549-4dba-b0a3-57374470039b
+---
+
+[https://www.berlin.de/ba-mitte/politik-und-verwaltung/aemter/schul-und-sportamt/schule/artikel.1438474.php](https://www.berlin.de/ba-mitte/politik-und-verwaltung/aemter/schul-und-sportamt/schule/artikel.1438474.php) fragen
