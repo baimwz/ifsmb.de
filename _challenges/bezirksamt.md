@@ -6,6 +6,7 @@ since: 2026-12-14
 team: [falko-richter]
 projects: [modellbau-ag]
 personal: true
+follow_up: 2026-12-16
 uuid: 1d5b1655-c549-4dba-b0a3-57374470039b
 ---
 
