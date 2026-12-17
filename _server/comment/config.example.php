@@ -1,7 +1,9 @@
 <?php
 // Copy to config.php next to comment.php and fill in. config.php is never committed (.gitignore).
 return [
-    // Who gets the comments – stays on the server, never on the website
+    // Who gets the comments (and the approve/delete links) – stays on the server, never on the website.
+    // One address, several separated by commas, or a list: ['a@example.org', 'b@example.org'].
+    // Everyone gets the same mail and sees the other recipients in "To:"; any of them can approve or delete.
     'to' => 'comments@example.org',
     // Sender address: must belong to the webspace's own domain, otherwise mails land in spam
     'from' => 'website@example.org',
@@ -28,4 +30,8 @@ return [
     // Key for mailtest.php (?key=…) – only while checking mail on the webspace; empty = mailtest never sends.
     // Generate: php -r 'echo bin2hex(random_bytes(8));'
     'mailtest_key' => '',
+    // Public address of this script, for the approve/delete links in the mail ('' = taken from the request)
+    'base_url' => '',
+    // Unapproved public comments are deleted after this many days
+    'pending_days' => 60,
 ];

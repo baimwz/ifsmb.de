@@ -72,7 +72,7 @@ async function openDialog(url, action) {
   const alice = await env.person(null);
   await alice.open(url);
   await alice.page.evaluate((a) => document.querySelector("form.comment-form").setAttribute("action", a), action);
-  await alice.page.click("a[data-abo=comment]");
+  await alice.page.click("a.comment-open");
   await alice.page.waitFor(() => document.getElementById("comment").open && !document.querySelector(".comment-form-part").hidden, [],
     { message: "Fenster mit Formular nicht offen" });
   return alice;
@@ -100,6 +100,55 @@ test("💬 Formular: absenden → Danke-Hinweis, Mail mit Seite, uuid und Microd
   const md = JSON.parse(log.split("-- Microdata --\n")[1].trim());
   assert.equal(md.properties.identifier, uuid, "Microdata mit der uuid");
   assert.match(md.type, /^https:\/\/schema\.org\//);
+});
+
+test("💬 Öffentlicher Kommentar: mit Zustimmung senden → Link aus der Mail freigeben → steht im Fenster", { skip: !hasPhp && "kein php" }, async () => {
+  const url = pageWithComments();
+  const logFile = path.join(dir, "data/mail.log");
+  fs.rmSync(logFile, { force: true });
+  let alice = await openDialog(url, endpoint);
+  const uuid = await alice.page.evaluate(() => document.body.dataset.uuid);
+  await alice.page.fill("form.comment-form input[name=name]", "Robin");
+  await alice.page.fill("form.comment-form textarea[name=message]", "Bitte veröffentlichen!\nZweite Zeile <i>ohne HTML</i>");
+  await alice.page.click("form.comment-form input[name=publish]");
+  await alice.page.click("form.comment-form button[type=submit]");
+  await alice.page.waitFor(() => !document.querySelector(".comment-thanks-pending").hidden || !document.querySelector(".comment-error").hidden, [],
+    { timeout: 30000, message: "weder Danke noch Fehler" });
+  assert.equal(await alice.page.evaluate(() => document.querySelector(".comment-thanks-pending").hidden), false, "Hinweis „erscheint nach Freigabe“");
+  assert.equal(await alice.page.evaluate(() => document.querySelector(".comment-list").hidden), true, "noch nicht freigegeben → keine Liste");
+
+  const log = fs.readFileSync(logFile, "utf8");
+  assert.match(log, /Darf veröffentlicht werden: ja/);
+  const approve = log.match(/Freigeben: (\S+)/)[1];
+  // the link from the mail: GET only shows a button, POST approves
+  assert.match(await (await fetch(approve)).text(), /<button>Freigeben<\/button>/);
+  assert.match(await (await fetch(approve, { method: "POST" })).text(), /Freigegeben ✓/);
+
+  await env.closePeople();
+  alice = await openDialog(url, endpoint);
+  await alice.page.waitFor(() => !document.querySelector(".comment-list").hidden, [], { message: "Liste nach dem Öffnen nicht geladen" });
+  const shown = await alice.page.evaluate(() => [...document.querySelectorAll(".comment-item")].map((li) => ({
+    who: li.querySelector("strong").textContent, text: li.querySelector(".comment-text").innerHTML, n: document.querySelector(".comment-list-n").textContent })));
+  assert.equal(shown.length, 1);
+  assert.equal(shown[0].who, "Robin");
+  assert.equal(shown[0].text, "Bitte veröffentlichen!<br>Zweite Zeile &lt;i&gt;ohne HTML&lt;/i&gt;", "Zeilenumbruch, HTML nur als Text");
+  assert.equal(shown[0].n, "1");
+  // the count at the top of the page is filled from the same answer
+  assert.equal(await alice.page.evaluate(() => document.querySelector(".comment-count").hidden), false, "Zahl oben sichtbar");
+  assert.match(await alice.page.text(".comment-count a"), /1/);
+});
+
+test("💬 Version: Endpunkt = Stand der Website → still; abweichend → Markierung „outdated“", { skip: !hasPhp && "kein php" }, async () => {
+  let alice = await openDialog(pageWithComments(), endpoint);
+  await alice.page.waitFor(() => document.querySelector("form.comment-form").dataset.version, [], { message: "keine erwartete Version am Formular" });
+  await new Promise((r) => setTimeout(r, 800));
+  assert.equal(await alice.page.evaluate(() => document.documentElement.getAttribute("data-comment-endpoint")), null, "gleiche Version → keine Markierung");
+  await env.closePeople();
+  alice = await env.person(null);
+  await alice.open(pageWithComments());
+  await alice.page.evaluate((a) => { const f = document.querySelector("form.comment-form"); f.setAttribute("data-version", "000000000000"); f.setAttribute("action", a); }, endpoint);
+  await alice.page.click("a.comment-open");
+  await alice.page.waitFor(() => document.documentElement.getAttribute("data-comment-endpoint") === "outdated", [], { message: "keine Warnung bei anderer Version" });
 });
 
 test("💬 Formular: Endpunkt nicht erreichbar → Fehlerhinweis, Formular bleibt", { skip: !hasPhp && "kein php" }, async () => {

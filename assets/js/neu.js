@@ -107,6 +107,11 @@ var NeuFormular = (function () {
   var projekte = function (name, label, x) { return chips(name, label, "projekte", Object.assign({ platzhalter: "Projekt suchen …" }, x)); };
   var persoenlich = function (hilfe, x) { return haken("personal", "Persönlich", Object.assign({ hilfe: hilfe }, x)); };
   var verschluesselt = function () { return haken("encrypted", "🔒 Inhalt mit Passwort verschlüsseln (Ende-zu-Ende im Browser)"); };
+  // only matters for encrypted pages: hides „🔗 Zugangslink“, links with the password don't open the page
+  var keinZugangslink = function () {
+    return haken("no_access_link", t("crypto.no_access_link", null, "🔗 Keinen Zugangslink erlauben (Passwort nie per URL)"),
+      { hilfe: t("crypto.no_access_link_help", null, "nur bei verschlüsselten Seiten: kein Knopf „🔗 Zugangslink“, Links mit Passwort öffnen die Seite nicht") });
+  };
   // Site-specific values (title, url, host, contact_name) from _includes/formular-config.html – none are hard-coded here.
   // Without a page (Node tests) there is no config: empty object, callers fall back.
   function siteCfg() { try { return F.cfg().site || {}; } catch (e) { return {}; } }
@@ -181,6 +186,7 @@ var NeuFormular = (function () {
       // New projects default to private (personal: true); institute projects untick it.
       persoenlich("Privates Projekt aus dem Team: nur im Teamprofil, nicht in den Listen des Instituts – neue Projekte sind standardmäßig privat", { standard: true }),
       verschluesselt(),
+      keinZugangslink(),
       inhalt("Ziel, Stand, was gebraucht wird …"),
       text("image", "Titelbild", { mehr: true, platzhalter: "/assets/images/projekte/<name>/01.jpg – ohne Metadaten" }),
       socialBild(),
@@ -202,6 +208,7 @@ var NeuFormular = (function () {
         verlinkt(),
         externeLinks(),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Text in Markdown. Fotos als Galerie: ![Was zu sehen ist](/assets/images/news/<dateiname>/01.jpg) und darunter {: .gallery}"),
         adresse("original_url", "Original-Adresse", { mehr: true, hilfe: "nur bei übernommenen Beiträgen" }),
         text("original_site", "Original-Website", { mehr: true, platzhalter: "z. B. 35services.de" }),
@@ -230,6 +237,7 @@ var NeuFormular = (function () {
         [persoenlich("Privater Termin aus dem Team (braucht „Dabei“): nur im Teamprofil"),
           haken("project_only", "Nur auf der Projektseite", { hilfe: "interner Termin: vorher nicht im Kalender, danach normal" })],
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Was passiert, wer kann kommen, was mitbringen …"),
         text("date_label", "Text statt Datum", { mehr: true, platzhalter: "z. B. „Januar 2027 – genauer Termin folgt“" }),
         socialBild(),
@@ -269,6 +277,7 @@ var NeuFormular = (function () {
         verlinkt(),
         externeLinks(),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Was das Gerät kann, Erfahrungen, Tipps …"),
         text("image", "Foto", { mehr: true, platzhalter: "eigenes Foto ohne Metadaten – keine Hersteller- oder Shopfotos" }),
         text("image_alt", "Beschreibung des Fotos", { mehr: true }),
@@ -300,6 +309,7 @@ var NeuFormular = (function () {
         externeLinks(),
         persoenlich("Aus einem privaten Projekt im Team"),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Was ist das Problem, was wurde schon probiert, was wird gebraucht?"),
         datum("solved_on", "Gelöst am", { mehr: true }),
         feld("langtext", "solution", "Lösung (Markdown)", { mehr: true, markdown: true, zeilen: 4 }),
@@ -319,6 +329,7 @@ var NeuFormular = (function () {
         externeLinks(),
         haken("not_in_team", "Nicht auf /team/ auflisten (nur eigene Seite zum Verlinken)"),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Was die Person macht und womit sie im Makespace hilft – keine Wohnadresse, keine privaten E-Mail-Adressen"),
         text("photo", "Foto", { mehr: true, platzhalter: "/assets/images/team/<kürzel>-480w.jpg – nur mit Erlaubnis" }),
         text("photo_credit", "Bildnachweis", { mehr: true, hilfe: "Pflicht bei Fremdfotos (Presse, Agentur)" }),
@@ -338,6 +349,7 @@ var NeuFormular = (function () {
         verlinkt(),
         externeLinks(),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("**Berlin, Datum** – Erster Absatz mit dem Wichtigsten: wer, was, wann, wo, warum."),
         text("contact_name", "Pressekontakt", { mehr: true, hilfe: "leer = Pressekontakt aus _data/press.yml" }),
         socialBild(),
@@ -371,6 +383,7 @@ var NeuFormular = (function () {
         verlinkt(),
         externeLinks(),
         verschluesselt(),
+        keinZugangslink(),
         inhalt("Text der Seite in Markdown"),
         socialBild(),
         kurzlink(),
@@ -2083,10 +2096,21 @@ var NeuFormular = (function () {
       var f = direct.existingFiles()[i]; if (!f || f.used) return;
       direct.insertBlock(f.kind === "photo" && /^!\[/.test(f.line) ? f.line + "\n{: .gallery}" : f.line);
     },
+    // short help under "📎 Fotos und Dateien": which gallery classes exist (_plugins/galerie.rb) and the rules
+    galleryHelp: function () {
+      var opt = function (cls, key, fb) { return "<li><code>" + esc(cls) + "</code> – " + esc(t(key, null, fb)) + "</li>"; };
+      return '<details class="media-help small"><summary>' + esc(t("form.gallery_help", null, "Galerie-Optionen")) + "</summary><ul>"
+        + opt("{: .gallery}", "form.gallery_help_default", "Raster mit Bildunterschrift (Alt-Text); ein einzelnes Bild wird groß")
+        + opt("{: .gallery .gallery-small}", "form.gallery_help_small", "kleine Vorschaubilder ohne Unterschrift – ein Klick öffnet das Foto groß")
+        + opt("{: .gallery .gallery-single}", "form.gallery_help_single", "jedes Bild in voller Breite, untereinander")
+        + "</ul><p>" + esc(t("form.gallery_help_rules", null, "Bilder ohne Leerzeile untereinander, die Zeile mit {: …} direkt darunter; eine Leerzeile beginnt eine neue Galerie. Jedes Bild braucht einen Alt-Text.")) + "</p></details>";
+    },
     showFiles: function () {
       var files = (aktiv && aktiv.files) || [], existing = direct.existingFiles();
       if (!files.length && !existing.length) { filesEl.innerHTML = ""; return; }
-      filesEl.innerHTML = '<p class="media-title"><strong>📎 ' + esc(existing.some(function (f) { return f.kind === "photo"; }) ? t("form.files_photos_title", null, "Fotos und Dateien") : t("form.files_title", null, "Dateien")) + "</strong></p><ul class=\"media-files\">"
+      var hasPhotos = existing.some(function (f) { return f.kind === "photo"; });
+      filesEl.innerHTML = '<p class="media-title"><strong>📎 ' + esc(hasPhotos ? t("form.files_photos_title", null, "Fotos und Dateien") : t("form.files_title", null, "Dateien")) + "</strong></p>"
+        + (hasPhotos ? direct.galleryHelp() : "") + "<ul class=\"media-files\">"
         + existing.map(function (f, i) {
           var label = f.used ? '<span class="muted small">' + esc(t("form.file_existing", null, "schon auf der Seite")) + "</span>"
             : '<strong class="small">' + esc(f.own ? t("form.file_will_delete", null, "🗑️ wird mit dem Pull Request gelöscht") : t("form.file_unlinked", null, "nicht mehr eingebunden (Datei bleibt, sie liegt nicht im Ordner dieser Seite)")) + "</strong>";

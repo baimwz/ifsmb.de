@@ -10,8 +10,11 @@ uuid: 199024e9-d72f-4d21-8acd-c740de5bfbae
 ---
 
 - derzeitige Anmeldezettel sind schon lange nicht mehr aktuell
-- Rechtssicherheit fehlt
-- AG Handout für alle AG Leiter fehlt
+- (Rechts)sicherheit fehlt
+- was passiert wenn die AG Leitung mal nicht kann ausfällt 
+  - Hort Kinder?
+  - Nicht-Hort-Kinder?
+- AG Handout für alle AG Leiter fehlt, ist wohl in Bearbeitung
 - Krankheit/Ausfall der Kinder
   - Wir können nicht wissen ob Krankheit oder andere Gründe
   - Wir wissen nur "jemand ist nicht da" 
@@ -32,3 +35,5 @@ uuid: 199024e9-d72f-4d21-8acd-c740de5bfbae
 > Wir sollten uns nächste Woche doch Mal in Ruhe zusammen setzen. Zwischen Tür und Angel ist das etwas schwierig, da ich gemerkt habe das es doch verschiedene Themen sind die zu klären sind und damit Sie sicherer und unbeschwert die AG leiten können.
 
 > "da ich mir ein AG Handout für alle AG Leiter wünsche. Bzw selber mache. So das alle auf einem Stand sind. Das bekommen wir hin."
+
+> liegt bei Frau H. Sie wollte diesen noch überarbeiten bevor er an alle nochmal rausgeht.

@@ -4,6 +4,11 @@
 //   (sha256("<challenge>:<nonce>") with `difficulty` leading zero bits) – usually done before the text is written
 // - on submit: send the fields plus the page's Microdata (_includes/microdata.html) as JSON, the challenge and the
 //   nonce as a simple form-urlencoded POST (no CORS preflight); show the thank-you note or an error
+// - on page load: the approved public comments of this page (?action=comments&uuid=…) → list at the top of the dialog
+//   and the count badge at the top of the page (_includes/comment-count.html); again on opening if that failed.
+//   The answer carries the endpoint's version; if it differs from data-version on the form (the hash of
+//   _server/comment/comment.php in this build) the console says so – the uploaded script is not the current one.
+//   of the dialog and the count at the top of the page (both come from the build; this only brings them up to date)
 // Without fetch/crypto.subtle the form stays hidden and only the GitHub way is offered.
 (function () {
   if (window.ifsmbComment) return;
@@ -75,6 +80,81 @@
       return job;
     }
 
+    // approved public comments of this page – once per page view (on load, retried when the dialog opens)
+    var listJob = null, listUrl = '';
+    function loadComments() {
+      var list = dialog && dialog.querySelector('.comment-list');
+      var uuid = form.querySelector('input[name=uuid]');
+      if (!list || !uuid) return;
+      var url = new URL(endpoint(), location.href);
+      url.searchParams.set('action', 'comments');
+      url.searchParams.set('uuid', uuid.value);
+      if (listJob && listUrl === url.toString()) return; // asked already (a changed address asks again)
+      listUrl = url.toString();
+      listJob = fetch(url.toString(), { mode: 'cors', credentials: 'omit', cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.ok || !Array.isArray(d.comments)) throw new Error('comments');
+          renderComments(list, d.comments);
+          showCount(d.comments.length);
+          checkVersion(d.version);
+        })
+        .catch(function () { listJob = null; }); // try again when the dialog is opened
+    }
+
+    // „💬 n Kommentare“ at the top of the page – only from one comment on
+    function showCount(n) {
+      document.querySelectorAll('.comment-count').forEach(function (box) {
+        var a = box.querySelector('a');
+        if (a) {
+          a.setAttribute('data-i18n-params', JSON.stringify({ n: n }));
+          var s = window.I18n ? window.I18n.t('comment.count', { n: n }) : null;
+          a.textContent = s && s !== 'comment.count' ? s : '💬 ' + n + (n === 1 ? ' Kommentar' : ' Kommentare');
+        }
+        box.hidden = n === 0;
+        var line = box.closest('.comment-count-line');
+        if (line) line.hidden = n === 0;
+      });
+    }
+
+    // the uploaded endpoint should be the script from this build (_plugins/comment_version.rb)
+    function checkVersion(version) {
+      var want = form.getAttribute('data-version');
+      if (!want || want === version) return; // no version at all = endpoint older than API 2.0.0
+      document.documentElement.setAttribute('data-comment-endpoint', 'outdated');
+      if (window.console) console.warn('Kommentar-Endpunkt: Version ' + (version || '(keine – älter als API 2.0.0)') + ' auf dem Server, erwartet ' + want +
+        ' – _server/comment/comment.php als index.php neu hochladen (COMMENTS.md, „Version prüfen“).');
+    }
+
+    function renderComments(list, comments) {
+      var ol = list.querySelector('.comment-items');
+      ol.textContent = '';
+      comments.forEach(function (c) {
+        var li = document.createElement('li');
+        li.className = 'comment-item';
+        li.id = 'kommentar-' + c.id;
+        var meta = document.createElement('p');
+        meta.className = 'comment-meta';
+        var who = document.createElement('strong');
+        who.textContent = c.name || t('comment.anonymous', 'Ohne Namen');
+        var time = document.createElement('time');
+        var day = String(c.date).slice(0, 10);
+        time.setAttribute('datetime', day);
+        time.setAttribute('data-i18n-date', '');
+        time.textContent = day.split('-').reverse().join('.');
+        meta.append(who, ' · ', time);
+        var text = document.createElement('p');
+        text.className = 'comment-text';
+        String(c.message).split('\n').forEach(function (line, i) { if (i) text.appendChild(document.createElement('br')); text.appendChild(document.createTextNode(line)); });
+        li.append(meta, text);
+        ol.appendChild(li);
+      });
+      list.hidden = comments.length === 0;
+      var n = list.querySelector('.comment-list-n');
+      if (n) n.textContent = comments.length;
+      if (window.I18n && window.I18n.apply) window.I18n.apply(list);
+    }
+
     function showError(code) {
       errorBox.textContent = code === 'rate_limited'
         ? t('comment.rate_limited', 'Gerade kamen zu viele Nachrichten von hier – bitte in einer Stunde noch einmal versuchen.')
@@ -94,8 +174,9 @@
     }
 
     // start early: opening the dialog or typing
-    document.querySelectorAll('[data-abo="' + (dialog ? dialog.id : '') + '"]').forEach(function (a) { a.addEventListener('click', function () { prepare(); }); });
+    document.querySelectorAll('[data-abo="' + (dialog ? dialog.id : '') + '"]').forEach(function (a) { a.addEventListener('click', function () { prepare(); loadComments(); }); });
     form.addEventListener('focusin', function () { prepare(); });
+    loadComments();
     if (dialog && dialog.open) prepare();
 
     form.addEventListener('submit', async function (ev) {
@@ -119,9 +200,10 @@
         }
         job = null; // a challenge counts only once – the next message gets a new one
         if (data.ok) {
+          var pending = form.elements.publish && form.elements.publish.checked;
           form.reset();
           if (part) part.hidden = true;
-          var thanks = dialog && dialog.querySelector('.comment-thanks');
+          var thanks = dialog && dialog.querySelector(pending ? '.comment-thanks-pending' : '.comment-thanks');
           if (thanks) { thanks.hidden = false; thanks.scrollIntoView({ block: 'nearest' }); }
         } else {
           showError(data.error);
