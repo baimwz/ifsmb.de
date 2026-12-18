@@ -1,6 +1,6 @@
 ---
 title: "Eckenradius-Schablone für die Oberfräse (August 2024)"
-summary: "Opa Andi und Falko haben auf dem Creality CR-6 Max den „Modular Corner Radius Guide“ von Alexandre Chappel (ALCH) gedruckt – eine Schablone, mit der die Oberfräse runde Ecken ins Holz fräst, für die Werkstatt von 35services."
+summary: "Opa Andi und Falko haben auf dem Creality CR-6 Max den großen Halter (R85–R160) aus dem „Modular Corner Radius Guide“ von Alexandre Chappel (ALCH) gedruckt – eine Schablone, mit der die Oberfräse runde Ecken ins Holz fräst, für die Werkstatt von 35services."
 status: abgeschlossen
 personal: true
 start: 2024-08-07
@@ -41,7 +41,7 @@ Seine 3D-gedruckten Werkzeuge zeigt Alexandre Chappel im Video „3D Print Tools
 
 **Was wir gemacht haben:**
 
-[Opa Andi]({{ '/team/opa-andi/' | relative_url }}) und [Falko]({{ '/team/falko-richter/' | relative_url }}) haben den Grundkörper der Schablone am 7. und 8. August 2024 auf dem großen [Creality CR-6 Max]({{ '/equipment/creality-cr-6-max/' | relative_url }}) gedruckt – eine Platte, die fast das ganze Druckbett füllt, mit geschwungener Kante und Führungsnuten, in orangem PLA. Gedruckt wurde mit 210 °C Düse und 50 °C Bett; der Druck lief über 13 Stunden. Damit die Platte trotz ihrer Größe nicht zu schwer und zu langsam wird, ist sie in den äußeren Bereichen mit einem offenen Wabenmuster gedruckt.
+[Opa Andi]({{ '/team/opa-andi/' | relative_url }}) und [Falko]({{ '/team/falko-richter/' | relative_url }}) haben am 7. und 8. August 2024 den **„Large Holder“** – den großen Halter für die Radien **R85 bis R160** – auf dem großen [Creality CR-6 Max]({{ '/equipment/creality-cr-6-max/' | relative_url }}) gedruckt: 230 × 230 × 27 mm, fast das ganze Druckbett, in orangem PLA. Gesliced wurde mit PrusaSlicer 2.8.0 und dem Profil für den CR-6 Max von 35services (50 % Infill, Brim, ohne Stützen, Ironing für eine glatte Oberseite). PrusaSlicer schätzte **gut 28 Stunden** Druckzeit und knapp **99 m Filament** – allein das Ironing machte über sieben Stunden davon aus. Damit die Platte nicht zu schwer wird, ist sie in den äußeren Bereichen mit einem offenen Wabenmuster gedruckt; auf der Oberseite steht „corner radius template R85-160“.
 
 **Was daraus geworden ist:**
 
@@ -53,4 +53,5 @@ Eine fertige Eckenradius-Schablone für die Oberfräse – und ein schönes Beis
 ![Der Druckkopf über der Schablone mit Wabenmuster in den äußeren Bereichen](/assets/images/projekte/oberfraesen-schablone/04.jpg)
 ![Seitenansicht: Druckkopf über den erhöhten Führungsleisten der Schablone](/assets/images/projekte/oberfraesen-schablone/05.jpg)
 ![Nahaufnahme der fertigen Schablone: glatte Innenfläche, Wabenmuster am Rand und zwei Führungsnuten](/assets/images/projekte/oberfraesen-schablone/06.jpg)
+![PrusaSlicer-Vorschau des „Large Holder“ (230 × 230 × 27 mm) mit der Aufschrift „corner radius template R85-160“ auf dem Druckbett; links die Aufschlüsselung der Druckzeit nach Linienart, rechts das 35services-Profil für den CR-6 Max und die geschätzte Druckzeit von 1 Tag 4 Stunden 27 Minuten](/assets/images/projekte/oberfraesen-schablone/07.jpg)
 {: .gallery}
