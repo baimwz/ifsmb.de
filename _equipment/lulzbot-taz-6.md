@@ -3,8 +3,8 @@ title: LulzBot TAZ 6
 category: 3D-Drucker (FDM)
 summary: Ein robuster Open-Source-Drucker mit großem Bauraum – unser Spezialist für superweiches TPU, den wir auf Events mitnehmen.
 owner_team: falko-richter
-image: /assets/images/ausstattung/illustration-drucker.svg
-image_alt: "Illustration eines kartesischen 3D-Druckers (kein Foto des Geräts)"
+image: /assets/images/ausstattung/lulzbot-taz-6/02.jpg
+image_alt: Foto im Corsa
 image_is_illustration: true
 tags: [lulzbot-taz-6, lulzbot, 3d-drucker, flexibles-filament, tpu]
 location_partner: 35 services e. V.
