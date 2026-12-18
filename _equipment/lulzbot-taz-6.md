@@ -9,6 +9,7 @@ image_is_illustration: true
 tags: [lulzbot-taz-6, lulzbot, 3d-drucker, flexibles-filament, tpu]
 location_partner: 35 services e. V.
 linked: [/equipment/lulzbot-mini/]
+social_media_preview_image: /assets/images/ausstattung/lulzbot-taz-6/01-social.jpg
 uuid: ae68c6ec-2269-4fdb-b23b-463ce8178312
 ---
 
