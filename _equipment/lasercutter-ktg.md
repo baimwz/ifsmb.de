@@ -6,11 +6,12 @@ summary: Ein Anycubic Mega Pro – 3D-Drucker mit Lasermodul – für die 3D-Dru
 owner_partner: 35 services e. V.
 location_partner: Kurt-Tucholsky-Grundschule
 location: Kurt-Tucholsky-Grundschule (3D-Druck AG)
-image: /assets/images/ausstattung/lasercutter-ktg/illustration.svg
-image_alt: "Illustration eines Lasercutters mit geöffnetem Deckel, Laserkopf und einem ausgeschnittenen Stempel (kein Foto des Geräts)"
+image: /assets/images/ausstattung/lasercutter-ktg/10.jpg
+image_alt: Drucker der lasert
 image_is_illustration: true
 tags: [lasercutter, blockface, ktg]
 linked: [/laser-bmp-konverter/]
+social_media_preview_image: /assets/images/ausstattung/lasercutter-ktg/10-social.jpg
 uuid: 43eedda4-adc0-498b-b44a-23872ce51a55
 ---
 
