@@ -1,22 +1,16 @@
 ---
-title: Wie kann man an vielen Schulen wirken?
-summary: Falko sucht einen Job, Quereinstieg? Honorarkraft? Was ist rechtlich und real möglich?
+title: Wie Falko Geld verdienen?
+summary: Damit IfsMB weiter lebt muss Falko seine "Miete" bezahlen.
 kind: aufgabe
-status: offen
+status: in-arbeit
 since: 2025-11-01
 important: true
 team: [falko-richter]
 projects: [ifsmb-de]
 linked: [/projects/3d-druck-ag-platanus-schule/, /projects/3d-druck-ag-rosalind-franklin-gymnasium/, /news/2026/10/19/jugend-hackt-congress-2026/, /projects/3d-druck-ag-ktg/, /projects/ktg-ag-jahr-1/, /projects/ktg-ag-jahr-2/, /news/2026/11/17/mitschreiben-leicht-gemacht/, /ornament-macher/, /projects/vorstand-beim-vow/, /team/gregor-dill/, /challenges/, /todos/, /wiedervorlage/, /projects/schild-sicherheitsbereich/, /impressum/, /challenges/wie-kann-man-an-vielen-schulen-wirken/feedback/, /challenges/wie-kann-man-an-vielen-schulen-wirken/reference-letter/, /challenges/wie-kann-man-an-vielen-schulen-wirken/certificates/, /team/alexander-riedel/, /projects/flash-radio/, /news/2026/12/16/augenrahmen-reel-pipeline/]
+urgent: true
 uuid: ea46fe73-45ee-4ad3-95b1-fdf740f627e8
 ---
-
-Falko würde gerne das, was er hier bei ifsmb.de dokumentiert und ehrenamtlich macht, Vollzeit machen und damit seinen Lebensunterhalt verdienen.
-
-* [x] Arbeit als Honorarkraft
-* [x] Ehrenamtspauschalen
-* [ ] [lifeteachus.org](https://www.lifeteachus.org/) gibt es für solche Programme Budget in den Schulen? Kann man das mit Honorarverträgen verbinden?
-* [ ] junge-tueftler.de?
 
 ## Dayjob
 
