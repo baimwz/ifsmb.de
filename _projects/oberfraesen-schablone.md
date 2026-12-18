@@ -1,6 +1,6 @@
 ---
 title: "Eckenradius-Schablone für die Oberfräse (August 2024)"
-summary: "Opa Andi und Falko haben auf dem Creality CR-6 Max den „Modular Corner Radius Guide“ von ALCH gedruckt – eine Schablone, mit der die Oberfräse runde Ecken ins Holz fräst, für die Werkstatt von 35services."
+summary: "Opa Andi und Falko haben auf dem Creality CR-6 Max den „Modular Corner Radius Guide“ von Alexandre Chappel (ALCH) gedruckt – eine Schablone, mit der die Oberfräse runde Ecken ins Holz fräst, für die Werkstatt von 35services."
 status: abgeschlossen
 personal: true
 start: 2024-08-07
@@ -20,6 +20,9 @@ links:
   - title: "Modular Corner Radius Guide (ALCH)"
     url: https://www.alch.shop/shop/p/modular-corner-radius-guide
     category: link
+  - title: "3D Print Tools Instead of Buying Them (Alexandre Chappel, YouTube)"
+    url: https://www.youtube.com/watch?v=68pUUR5Ej60
+    category: link
 image: /assets/images/projekte/oberfraesen-schablone/02.jpg
 social_media_preview_image: /assets/images/projekte/oberfraesen-schablone/02-social.jpg
 uuid: cfd0a60c-6471-4a7b-9d76-20e95146bec1
@@ -27,7 +30,14 @@ uuid: cfd0a60c-6471-4a7b-9d76-20e95146bec1
 
 **Worum ging es?**
 
-Für die **Oberfräse** in der Werkstatt von [35services e. V.]({{ '/partners/35services/' | relative_url }}) wollten wir eine Schablone, um Ecken von Holzplatten sauber und immer gleich abzurunden. Die Vorlage ist der **[Modular Corner Radius Guide](https://www.alch.shop/shop/p/modular-corner-radius-guide)** von ALCH (kostenpflichtiges 3D-Modell): ein Grundkörper, der an der Ecke des Werkstücks anliegt, und austauschbare Radius-Einsätze von 5 bis 160 mm in 5-mm-Schritten. Die Fräse fährt mit dem Anlaufring an der Kante entlang – ohne jede Ecke einzeln anzuzeichnen.
+Für die **Oberfräse** in der Werkstatt von [35services e. V.]({{ '/partners/35services/' | relative_url }}) wollten wir eine Schablone, um Ecken von Holzplatten sauber und immer gleich abzurunden. Die Vorlage ist der **[Modular Corner Radius Guide](https://www.alch.shop/shop/p/modular-corner-radius-guide)** von Alexandre Chappel (ALCH; kostenpflichtiges 3D-Modell): ein Grundkörper, der an der Ecke des Werkstücks anliegt, und austauschbare Radius-Einsätze von 5 bis 160 mm in 5-mm-Schritten. Die Fräse fährt mit dem Anlaufring an der Kante entlang – ohne jede Ecke einzeln anzuzeichnen.
+
+Seine 3D-gedruckten Werkzeuge zeigt Alexandre Chappel im Video „3D Print Tools Instead of Buying Them“:
+
+<a class="video-link" href="https://www.youtube.com/watch?v=68pUUR5Ej60" target="_blank" rel="noopener">
+  <img src="/assets/images/projekte/oberfraesen-schablone/youtube-68pUUR5Ej60.jpg" alt="Vorschaubild des Videos „3D Print Tools Instead of Buying Them“: Alexandre Chappel hält links ein teures rotes Metall-Winkelmaß („expensive“) und rechts ein 3D-gedrucktes („3D printed“) in die Kamera" loading="lazy">
+  <span class="video-play">▶ Video auf YouTube ansehen</span>
+</a>
 
 **Was wir gemacht haben:**
 
