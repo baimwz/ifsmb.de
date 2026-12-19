@@ -46,4 +46,6 @@ Wer selbst einen Mehrfarbdrucker hat, braucht uns natürlich nicht: Der [Ornamen
 ![Die Augen sind aber (fast) alle abgebrochen](/assets/images/news/weihnachtsornamente-kaufen/03.jpg)
 ![Spreewölfe brauchen Zwinkeraugen](/assets/images/news/weihnachtsornamente-kaufen/04.jpg)
 ![An der Adventskerze kurz angeschmolzen und wieder dran](/assets/images/news/weihnachtsornamente-kaufen/05.jpg)
+![Glow in the dark](/assets/images/news/weihnachtsornamente-kaufen/06.jpg)
+![Der Drucker wollte meine Aufmerksamkeit](/assets/images/news/weihnachtsornamente-kaufen/07.jpg)
 {: .gallery}
