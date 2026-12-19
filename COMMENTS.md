@@ -249,7 +249,7 @@ Ein ✗ bei einer Datei auf dem Webspace heißt: unvollständig oder alter Stand
 
 ## Fehlersuche
 
-**Zuerst: „ℹ️ Was ist passiert?“** unter dem Formular im Fenster. Das Formular schreibt jeden Schritt mit Zeit und Ergebnis mit (Aufgabe abholen → HTTP-Code und Dauer, Aufgabe gelöst → Schwierigkeit und Rechenzeit, Senden → HTTP-Code, Fehlercode des Servers mit Erklärung, Kommentarliste, fehlende Browser-Funktionen, online/offline). „📋 Bericht kopieren“ kopiert das für eine Fehlermeldung – ohne Name, E-Mail und Nachricht. Jeder Fehler steht außerdem sichtbar im Fenster, mit Code (z. B. `network`, `timeout`, `http_502`, `mail`). Alle Anfragen haben ein Zeitlimit (Aufgabe und Liste 15 s, Senden 30 s), danach erscheint `timeout` statt eines endlosen „Wird gesendet …“.
+**Zuerst: „ℹ️ Was ist passiert?“** unter dem Formular im Fenster. Das Formular schreibt jeden Schritt mit Zeit und Ergebnis mit (Aufgabe abholen → HTTP-Code und Dauer, Aufgabe gelöst → Schwierigkeit und Rechenzeit, Senden → HTTP-Code, Fehlercode des Servers mit Erklärung, Kommentarliste, fehlende Browser-Funktionen, online/offline). „📋 Bericht kopieren“ kopiert das für eine Fehlermeldung – ohne Name, E-Mail und Nachricht. Jeder Fehler steht außerdem sichtbar im Fenster, mit Code (z. B. `network`, `timeout`, `http_502`, `mail`). Alle Anfragen haben ein Zeitlimit (Aufgabe und Liste 15 s, Senden 30 s), danach erscheint `timeout` statt eines endlosen „Wird gesendet …“. Wer danach auf „Issue auf GitHub anlegen“ klickt, bekommt Name und Nachricht aus dem Formular, den Hinweis „Ich habe es zuerst über das Formular versucht … (Fehler: …)“ und den Bericht schon ins Issue eingetragen (nie die E-Mail-Adresse).
 
 | Symptom | Ursache | Abhilfe |
 |---|---|---|

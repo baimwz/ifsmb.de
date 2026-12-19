@@ -125,12 +125,42 @@
       });
     }
 
+    // „Issue auf GitHub anlegen“: takes over what is already typed in the form (name and message, never the e-mail –
+    // an issue is public) and, after an error, the report of „ℹ️ Was ist passiert?“. GitHub shows everything before saving.
+    var github = dialog && dialog.querySelector('a.comment-github');
+    var githubBase = github && github.getAttribute('href');
+    var failed = ''; // error code of the last failed attempt
+    function updateGithub() {
+      if (!github || !githubBase) return;
+      var url = new URL(githubBase);
+      var body = url.searchParams.get('body') || '';
+      if (failed) body += t('comment.issue_tried', 'Ich habe es zuerst über das Formular versucht – das hat nicht geklappt (Fehler: {code}).', { code: failed }) + '\n\n';
+      var name = form.elements.name && form.elements.name.value.trim();
+      var message = form.elements.message && form.elements.message.value.trim();
+      if (name) body += t('comment.issue_name', 'Name: {name}', { name: name }) + '\n\n';
+      if (message) body += message + '\n';
+      if (failed) {
+        // GitHub accepts URLs up to about 8000 characters – the report goes last and is cut if needed
+        var room = Math.max(0, 6000 - encodeURIComponent(body).length);
+        var rep = report();
+        while (rep && encodeURIComponent(rep).length > room) rep = rep.slice(0, Math.floor(rep.length * 0.8));
+        if (rep) body += '\n<details><summary>' + t('comment.issue_report', 'Bericht des Formulars (ℹ️ Was ist passiert?)') + '</summary>\n\n```\n' + rep + '\n```\n</details>\n';
+      }
+      url.searchParams.set('body', body);
+      github.setAttribute('href', url.toString());
+    }
+    form.addEventListener('input', updateGithub);
+    form.addEventListener('reset', function () { setTimeout(updateGithub, 0); });
+    if (github) github.addEventListener('click', updateGithub);
+
     if (missing.length) {
       // old or restricted browser: say so instead of a form that cannot work
       log(t('comment.diag.step.features', 'Browser prüfen'), '✗ ' + missing.join(', '));
       errorBox.textContent = t('comment.unsupported', 'Dein Browser kann das Formular nicht senden (es fehlt: {list}). Bitte einen aktuellen Browser nehmen – oder über GitHub schreiben.', { list: missing.join(', ') });
       errorBox.hidden = false;
       button.disabled = true;
+      failed = 'unsupported';
+      updateGithub();
       return;
     }
 
@@ -251,6 +281,8 @@
       errorBox.textContent = text + ' ' + t('comment.error_code', '(Fehler: {code} – Details unter „ℹ️ Was ist passiert?“)', { code: code || 'server' });
       errorBox.hidden = false;
       log(t('comment.diag.step.error', 'Fehler angezeigt'), (code || 'server') + ' – ' + explain(code || 'server'));
+      failed = code || 'server';
+      updateGithub();
     }
 
     async function send() {

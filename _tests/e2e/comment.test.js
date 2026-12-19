@@ -173,6 +173,18 @@ test("💬 Formular: Endpunkt nicht erreichbar → Fehlerhinweis, Formular bleib
   assert.match(report, /network/, "Fehlercode im Bericht");
   assert.match(report, /Keine Verbindung zum Kommentar-Server/, "Erklärung des Fehlers");
   assert.ok(!report.includes("Geht nicht an."), "die Nachricht steht nicht im Bericht");
+
+  // „Issue auf GitHub anlegen“ takes over the message and, after the error, the report – never the e-mail
+  await alice.page.fill("form.comment-form input[name=name]", "Bea");
+  await alice.page.fill("form.comment-form input[name=email]", "bea@example.org");
+  const issue = new URL(await alice.page.evaluate(() => document.querySelector("a.comment-github").href));
+  const body = issue.searchParams.get("body");
+  assert.ok(body.includes("Geht nicht an."), "Nachricht im Issue");
+  assert.match(body, /zuerst über das Formular versucht.*Fehler: network/, "Hinweis auf den Formular-Versuch mit Fehlercode");
+  assert.ok(body.includes("Name: Bea"), "Name im Issue");
+  assert.ok(!body.includes("bea@example.org"), "keine E-Mail-Adresse im Issue");
+  assert.ok(body.includes(await alice.page.evaluate(() => document.body.dataset.uuid)), "uuid der Seite bleibt");
+  assert.match(body, /<details>[\s\S]*network[\s\S]*<\/details>/, "Bericht nach dem Fehler");
 });
 
 test("💬 Formular: verstecktes Feld vom Autofill ausgefüllt → wird geleert, Nachricht kommt trotzdem an", { skip: FORM_SKIP }, async () => {
