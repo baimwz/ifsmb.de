@@ -74,7 +74,11 @@ Ein eigenes Video zur Extended Firmware gab es bei der Recherche noch nicht. Die
 - [Is Snapmaker U1 Worth It? 250 Hours, 16 Prints, Honest Review](https://www.youtube.com/watch?v=o8n5LNnFMRg) – Initiative Design: Erfahrungen nach 250 Stunden
 - [Snapmaker U1 Review: It Made Me Rethink Bambu Lab](https://www.youtube.com/watch?v=Bk_fQV3vtmU) – LayerLab: Vergleich mit Bambu Lab, betont die Anpassbarkeit
 
-### 6. Weiterlesen
+### 6. Im Blick behalten: Snapmaker U1 Innovation Fund
+
+Snapmaker fördert Projekte aus der Community mit dem [U1 Innovation Fund](https://www.snapmaker.com/innovation-fund) – insgesamt 150.000 US-Dollar für Software, Firmware, Umbauten, Zubehör und Arbeitsabläufe rund um den U1. multiACE war laut [README](https://github.com/decay71/multiACE) einer der Gewinner der ersten Runde. **Phase 2** (50.000 US-Dollar) nimmt Einreichungen über das Snapmaker-Forum bis **24.12.2026** an; die öffentliche Abstimmung beginnt am 25.12.2026, die Gewinner kommen am 14.01.2027. Ein guter Ort, um neue Firmware-Erweiterungen und Umbauten früh zu entdecken – und vielleicht einmal etwas Eigenes einzureichen.
+
+### 7. Weiterlesen
 
 - Snapmaker: [U1](https://www.snapmaker.com/snapmaker-u1) · [Hinweis zu Firmware von Dritten](https://forum.snapmaker.com/t/third-party-firmware-risk-and-important-notice/40526) · [Quellen auf GitHub (u1-klipper)](https://github.com/Snapmaker/u1-klipper)
 - Forum: [Paxx12 Extended Firmware](https://forum.snapmaker.com/t/paxx12-extended-firmware/41402) · [multiACE-Wiki](https://github.com/decay71/multiACE/wiki) · Hilfe im [Snapmaker-Discord](https://discord.com/invite/snapmaker-official-1086575708903571536), Kanal #u1-printer
