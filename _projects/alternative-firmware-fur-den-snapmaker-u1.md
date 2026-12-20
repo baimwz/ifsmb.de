@@ -1,6 +1,6 @@
 ---
 title: Alternative Firmware für den Snapmaker U1
-summary: Markus hat schon einmal eine alternative Firmware für den Snapmaker recherchiert
+summary: "Markus hat alternative Firmware für den Snapmaker U1 recherchiert: Extended Firmware von paxx12 und multiACE für bis zu 16 Farben – Vorteile, Risiken, Videos"
 status: aktuell
 start: 2026-12-20
 period: seit 2026
@@ -15,3 +15,68 @@ Das hier hat Markus recherchiert:
 
 - [postapocalyptic-diy.com/multiace/](https://postapocalyptic-diy.com/multiace/)
 - [github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware](https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware)
+
+## Auf einer Seite: Lohnt sich alternative Firmware für den U1?
+{: #ueberblick}
+
+*Stand: 20.12.2026 – Recherche zu Markus' Links.*
+
+**Kurz gesagt:** Der U1 läuft schon ab Werk auf [Klipper](https://www.klipper3d.org/) mit der Weboberfläche Fluidd, und Snapmaker hat die Quellen im März 2026 [offengelegt](https://www.snapmaker.com/blog/snapmaker-u1-firmware-now-on-github). Die **Extended Firmware** baut darauf auf und schaltet vieles frei, was Snapmaker verschlossen hält. **multiACE** hängt externe Filamentwechsler an und macht aus 4 Farben bis zu 16. Beides lässt sich per USB-Stick wieder auf die Original-Firmware zurückspielen.
+
+### 1. SnapmakerU1-Extended-Firmware (paxx12)
+
+Keine Neuentwicklung, sondern die **Original-Firmware von Snapmaker, neu verpackt und erweitert** ([Repo](https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware), [Doku](https://snapmakeru1-extended-firmware.pages.dev/), GPL-3.0). Etwa einmal im Monat ein Release; zuletzt stabil **v2.0.0-paxx12-24** (25.10.2026), als Vorabversion **v2.1.2-paxx12-25** (14.12.2026).
+
+Was dazukommt (Auswahl):
+- **SSH-Zugang**, Weboberfläche wahlweise **Fluidd oder Mainsail**, Einstellungen im Browser unter `/firmware-config`
+- **Kamera-Stream** (WebRTC, auch USB-Kameras) und **Zeitraffer**
+- **eigene Klipper-Makros** und Hooks für Druckstart und -ende
+- **RFID** auch mit eigenen Tags (OpenSpool/NTAG) und Tags von Bambu, Creality, Anycubic; **Spoolman** für die Filamentverwaltung
+- **Benachrichtigungen** (ntfy, Telegram, Discord …), Home Assistant, Fernzugriff (Tailscale, OctoEverywhere)
+- Weiterdrucken mit einem Kopf, dessen Temperaturfühler defekt ist („Faulty Toolhead Bypass“)
+
+**Installieren:** `.bin` auf einen FAT32-USB-Stick, am Drucker *Settings → About → Firmware Version → Local Update*. **Zurück:** genauso mit der offiziellen Firmware aus dem [Snapmaker-Wiki](https://wiki.snapmaker.com/en/snapmaker_u1/firmware/release_notes) ([Anleitung](https://github.com/paxx12-snapmaker-u1/SnapmakerU1-Extended-Firmware/blob/develop/docs/install.md)). Die Update-Prüfung von Snapmaker ist standardmäßig blockiert – die Extended wird also nicht unbemerkt überschrieben.
+
+### 2. multiACE (postapocalyptic-diy.com)
+
+Der U1 hat 4 Druckköpfe mit je einer Spule. [multiACE](https://postapocalyptic-diy.com/multiace/) ([Repo](https://github.com/decay71/multiACE), GPL-3.0, v2.01.1 vom 16.12.2026) verbindet bis zu **4 externe Filamentwechsler** – Anycubic ACE Pro, ACE 2 Pro, Creality CFS Nano – mit dem Drucker: **bis zu 16 Farben**, dazu Filament trocknen und automatisch nachladen. Eine eigene Weboberfläche ordnet vor dem Druck die Farben aus dem Slicer den eingelegten Spulen zu.
+
+- **Braucht:** U1 mit Original-Firmware 1.4–2.1 **oder** Extended Firmware (nicht zwingend), SSH für die Installation, USB-Kabel zum Wechsler, PTFE-Splitter.
+- **Kostet:** fertiges Kabel 22 € ([Shop](https://postapocalyptic-diy.com/shop/), gerade ausverkauft) oder [selbst bauen](https://postapocalyptic-diy.com/ace-pro-1-2-cable-guide/) – plus die Wechsler selbst.
+- **Ehrlich:** Der Autor schreibt selbst, es sei „kein AMS mit tausenden zuverlässigen Wechseln“; geht etwas schief, pausiert der Druck. In der Extended Firmware ausdrücklich **experimentell**.
+
+### 3. Vorteile und Nachteile
+
+| 👍 Vorteile | 👎 Nachteile |
+|---|---|
+| Mehr Einblick und Kontrolle: SSH, Makros, Mainsail/Fluidd | Snapmaker-Support nur, wenn sich ein Fehler auch mit der Original-Firmware zeigt |
+| Drucke aus der Ferne sehen und benachrichtigt werden | Schäden durch die Firmware sind nicht von der Garantie gedeckt |
+| Filamentverwaltung mit Spoolman und eigenen RFID-Tags | Hängt im Wesentlichen an einer Person (paxx12), über 200 offene Issues |
+| Mit multiACE mehr Farben und getrocknetes Filament | Neue Funktionen oft erst als Vorabversion; jede neue Original-Firmware muss erst nachgezogen werden |
+| Quelloffen, jederzeit zurück zur Original-Firmware | Mehr Pflege und Wissen nötig; multiACE macht Schläuche, Splitter und Kabel deutlich komplizierter |
+| Gutes Lernobjekt: So funktioniert Klipper | Einige Funktionen laden Pakete aus dem Netz nach |
+
+### 4. Was heißt das für uns?
+
+- **Falkos U1 im Keller** ist der richtige Ort zum Ausprobieren: stabiles Extended-Release (kein Rolling-Build), Kamera und Benachrichtigungen sind der größte Gewinn im Alltag.
+- **AGs und Schulen:** besser bei der Original-Firmware oder höchstens einem stabilen Extended-Release bleiben – Kinder und Jugendliche brauchen einen Drucker, der einfach läuft.
+- **multiACE:** spannend, aber ein eigenes Bastelprojekt, solange es experimentell ist.
+
+### 5. Zum Anschauen (YouTube)
+
+Ein eigenes Video zur Extended Firmware gab es bei der Recherche noch nicht. Diese sind sehenswert:
+
+- [multiACE Software for Snapmaker U1 v0.92b released + WEB UI](https://www.youtube.com/watch?v=9uLE1uydWmo) – Post Apocalyptic DIY Projects: vom Autor selbst, zeigt die Weboberfläche (frühe Version)
+- [Snapmaker U1 Just Got a Massive Opensource Upgrade (With Anycubic)](https://www.youtube.com/watch?v=M3-9-SAfT8A) – 3DPrintSOS: ACE Pro am U1 zum Lagern und Trocknen
+- [#50 Anycubic Ace Pro an snapmaker U1 Teil 1v2.](https://www.youtube.com/watch?v=GTYIlcMfNU0) – Arno's 3D: **auf Deutsch**, Umbau von Hardware und Software
+- [U1 Ace Setup](https://www.youtube.com/watch?v=sk9fGzlz-C4) – DnG Crafts: eine andere ACE-Lösung zum Vergleich
+- [Snapmaker U1: Setup, Walkthrough, Print Samples, Projects, and Review!](https://www.youtube.com/watch?v=cZtKWayznrw) – Embrace Making: ausführlicher Überblick über den Drucker
+- [Is Snapmaker U1 Worth It? 250 Hours, 16 Prints, Honest Review](https://www.youtube.com/watch?v=o8n5LNnFMRg) – Initiative Design: Erfahrungen nach 250 Stunden
+- [Snapmaker U1 Review: It Made Me Rethink Bambu Lab](https://www.youtube.com/watch?v=Bk_fQV3vtmU) – LayerLab: Vergleich mit Bambu Lab, betont die Anpassbarkeit
+
+### 6. Weiterlesen
+
+- Snapmaker: [U1](https://www.snapmaker.com/snapmaker-u1) · [Hinweis zu Firmware von Dritten](https://forum.snapmaker.com/t/third-party-firmware-risk-and-important-notice/40526) · [Quellen auf GitHub (u1-klipper)](https://github.com/Snapmaker/u1-klipper)
+- Forum: [Paxx12 Extended Firmware](https://forum.snapmaker.com/t/paxx12-extended-firmware/41402) · [multiACE-Wiki](https://github.com/decay71/multiACE/wiki) · Hilfe im [Snapmaker-Discord](https://discord.com/invite/snapmaker-official-1086575708903571536), Kanal #u1-printer
+- Anleitungen und Tests: [OctoEverywhere: Klipper und Kamera am U1](https://blog.octoeverywhere.com/snapmaker-u1-full-klipper-webrtc-camera-setup-guide/) · [Tom's Hardware](https://www.tomshardware.com/3d-printing/snapmaker-u1-review) · [All3DP](https://all3dp.com/1/snapmaker-u1-reviewed-make-haste-not-waste/)
+
