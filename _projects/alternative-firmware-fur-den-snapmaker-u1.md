@@ -76,7 +76,14 @@ Ein eigenes Video zur Extended Firmware gab es bei der Recherche noch nicht. Die
 
 ### 6. Im Blick behalten: Snapmaker U1 Innovation Fund
 
-Snapmaker fördert Projekte aus der Community mit dem [U1 Innovation Fund](https://www.snapmaker.com/innovation-fund) – insgesamt 150.000 US-Dollar für Software, Firmware, Umbauten, Zubehör und Arbeitsabläufe rund um den U1. multiACE war laut [README](https://github.com/decay71/multiACE) einer der Gewinner der ersten Runde. **Phase 2** (50.000 US-Dollar) nimmt Einreichungen über das Snapmaker-Forum bis **24.12.2026** an; die öffentliche Abstimmung beginnt am 25.12.2026, die Gewinner kommen am 14.01.2027. Über die erste Runde berichtet 3Druck.com: [Snapmaker U1 Innovation Fund supports 20 community projects for the toolchanger](https://3druck.com/en/diy/snapmaker-u1-innovation-fund-supports-20-community-projects-for-the-toolchanger-19164044/) (englisch). Ein guter Ort, um neue Firmware-Erweiterungen und Umbauten früh zu entdecken – und vielleicht einmal etwas Eigenes einzureichen.
+Snapmaker fördert Projekte aus der Community mit dem [U1 Innovation Fund](https://www.snapmaker.com/innovation-fund) – insgesamt 150.000 US-Dollar für Software, Firmware, Umbauten, Zubehör und Arbeitsabläufe rund um den U1. multiACE war laut [README](https://github.com/decay71/multiACE) einer der Gewinner der ersten Runde. **Phase 2** (50.000 US-Dollar) nimmt Einreichungen über das Snapmaker-Forum bis **24.12.2026** an; die öffentliche Abstimmung beginnt am 25.12.2026, die Gewinner kommen am 14.01.2027. Über die erste Runde berichtet 3Druck.com: [Snapmaker U1 Innovation Fund supports 20 community projects for the toolchanger](https://3druck.com/en/diy/snapmaker-u1-innovation-fund-supports-20-community-projects-for-the-toolchanger-19164044/) (englisch). Die Regeln stehen in den [FAQ im Snapmaker-Wiki](https://wiki.snapmaker.com/en/Service_Policy/Innovation_Fund_Program):
+
+- **Mitmachen kann jede*r**, ein eigener U1 hilft beim Testen; wer eine gute Idee, aber keinen Drucker hat, kann sich melden – Snapmaker stellt dann vielleicht ein Gerät.
+- **Open Source ist keine Pflicht**, eine funktionierende Demo schon. Mehrere Einreichungen pro Phase sind erlaubt, auch Projekte, die schon vorher begonnen haben.
+- **Die Rechte bleiben bei den Entwickler*innen**; Snapmaker bietet bei Bedarf eine weitere Zusammenarbeit an.
+- **Zwei Wege:** Förderung („Sponsorship Track“) für Leute, deren Arbeit den U1 schon voranbringt – Kontakt per Mail oder über die Admins der Community – und offene Wettbewerbe mit Abstimmung der Community. Preisgeld kommt per Überweisung, Steuern zahlen die Gewinner*innen selbst.
+
+Ein guter Ort, um neue Firmware-Erweiterungen und Umbauten früh zu entdecken – und vielleicht einmal etwas Eigenes einzureichen.
 
 ### 7. Weiterlesen
 
